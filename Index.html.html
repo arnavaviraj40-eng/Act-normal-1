@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>ACT NORMAL! — Office Survival</title>
+<style>
+:root{--bg:#101827;--panel:#182538;--panel2:#22344a;--ink:#f5f7fb;--muted:#aab8c9;--mint:#70e1c1;--orange:#ffb86b;--red:#ff6685;--blue:#77baff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -20%,#35516b 0,#17263a 45%,#0c1421 100%);overflow-x:hidden}
+button{font:inherit;touch-action:manipulation}
+.shell{width:min(980px,100%);margin:auto;padding:18px 14px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{font-size:clamp(1.45rem,5vw,2.35rem);font-weight:1000;letter-spacing:-.06em;text-shadow:0 3px 0 #0005}
+.brand span{color:var(--mint)}
+.pill{border:1px solid #ffffff22;background:#ffffff0d;border-radius:999px;padding:7px 11px;color:var(--muted);font-size:.78rem;font-weight:800}
+.office{position:relative;min-height:300px;border:1px solid #ffffff24;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#a9d1e2 0 48%,#718b9d 48% 51%,#27394b 51%);box-shadow:0 22px 60px #0005,inset 0 -20px 45px #07101b55}
+.window{position:absolute;left:6%;top:9%;width:34%;height:37%;border:9px solid #dbe7eb;border-bottom-width:13px;border-radius:8px;background:linear-gradient(140deg,#b9efff,#e4f7ff 45%,#82b6d0);box-shadow:0 8px 15px #20384c55}
+.window:before,.window:after{content:"";position:absolute;background:#dbe7eb}
+.window:before{width:8px;height:100%;left:48%}.window:after{height:8px;width:100%;top:48%}
+.cloud{position:absolute;width:55px;height:17px;border-radius:50px;background:#fff9;top:22%;left:15%}
+.cloud:before{content:"";position:absolute;width:25px;height:25px;border-radius:50%;background:inherit;left:10px;top:-12px}
+.shelf{position:absolute;right:6%;top:12%;width:22%;height:12%;background:#72543e;border-radius:5px;box-shadow:0 7px 0 #493727}
+.plant{position:absolute;right:9%;top:20%;font-size:clamp(2.5rem,8vw,4.2rem);filter:drop-shadow(0 7px 3px #0003)}
+.desk{position:absolute;left:8%;right:8%;bottom:12%;height:17%;background:linear-gradient(#a87850,#714a32);border-radius:8px;box-shadow:0 12px 0 #503725}
+.desk:before,.desk:after{content:"";position:absolute;top:100%;width:13px;height:53px;background:#513a2b}
+.desk:before{left:10%}.desk:after{right:10%}
+.monitor{position:absolute;left:42%;bottom:28%;width:22%;height:29%;border:8px solid #293747;border-bottom-width:13px;border-radius:9px;background:linear-gradient(135deg,#182e46,#416b83);box-shadow:0 7px 12px #0005}
+.monitor:after{content:"";position:absolute;width:25%;height:18px;background:#293747;left:38%;top:100%}
+.monitor:before{content:"";position:absolute;width:65%;height:6px;background:#293747;left:17%;top:calc(100% + 17px);border-radius:5px}
+.laptop{position:absolute;left:24%;bottom:27%;font-size:2rem;filter:drop-shadow(0 5px 2px #0004)}
+.mug{position:absolute;right:25%;bottom:28%;font-size:2rem;transform:rotate(-8deg)}
+.worker{position:absolute;left:48%;bottom:25%;font-size:clamp(3rem,10vw,5rem);transform:translateX(-50%);filter:drop-shadow(0 8px 3px #0004);transition:transform .25s}
+.worker.bounce{animation:bounce .35s ease}
+@keyframes bounce{50%{transform:translate(-50%,-18px) rotate(8deg)}}
+.event-float{position:absolute;z-index:3;left:50%;top:8%;transform:translateX(-50%);font-size:clamp(2.3rem,9vw,4.2rem);filter:drop-shadow(0 6px 4px #0005);animation:pop .35s ease}
+@keyframes pop{from{transform:translateX(-50%) scale(.3) rotate(-15deg);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.stat{background:#ffffff0d;border:1px solid #ffffff18;border-radius:14px;padding:9px 11px}
+.stat small{display:block;color:var(--muted);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.stat strong{font-size:1.15rem}
+.chaos-wrap{margin:10px 0 15px}
+.chaos-head{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;font-weight:850;margin-bottom:6px}
+.bar{height:12px;background:#ffffff18;border-radius:99px;overflow:hidden;border:1px solid #ffffff20}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--orange),var(--red));border-radius:99px;transition:width .3s}
+.card{background:linear-gradient(145deg,#1b2a3e,#142235);border:1px solid #ffffff20;border-radius:22px;padding:clamp(15px,4vw,24px);box-shadow:0 18px 42px #0003}
+.eyebrow{color:var(--mint);font-size:.72rem;font-weight:950;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(1.35rem,4vw,2rem);margin:6px 0}
+.desc{color:var(--muted);margin:5px 0 15px;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.action{flex:1 1 130px;min-height:52px;border:0;border-radius:14px;padding:12px 14px;background:linear-gradient(180deg,#8bf0d3,#4fc5a9);color:#102b2b;font-weight:950;box-shadow:0 5px 0 #258d79;cursor:pointer}
+.action:active{transform:translateY(3px);box-shadow:0 2px 0 #258d79}
+.action.secondary{background:linear-gradient(180deg,#a9d5ff,#6ba8e6);box-shadow:0 5px 0 #386b9d;color:#10243a}
+.action.warning{background:linear-gradient(180deg,#ffd39a,#f49b57);box-shadow:0 5px 0 #a85c2e;color:#40220d}
+.action.dark{background:#31445a;color:#f4f7fc;box-shadow:0 5px 0 #172536}
+.action:disabled{opacity:.45;filter:grayscale(.5)}
+.hidden{display:none!important}
+.challenge-box{background:#0d1826;border:1px solid #ffffff18;border-radius:16px;padding:14px;margin:12px 0}
+.timer{font-size:1.7rem;font-weight:1000;color:var(--orange);font-variant-numeric:tabular-nums}
+.mini{font-size:.8rem;color:var(--muted)}
+.big-emoji{text-align:center;font-size:clamp(3rem,12vw,5.5rem);margin:5px}
+.tap-target{display:block;margin:12px auto;min-width:145px;min-height:90px;border:0;border-radius:20px;background:linear-gradient(145deg,#ffdb9b,#f59c55);box-shadow:0 7px 0 #a85c2e;color:#43220c;font-size:1.15rem;font-weight:1000}
+.tap-target:active{transform:translateY(4px);box-shadow:0 3px 0 #a85c2e}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff35;background:#0a1523;color:white;font-size:1rem}
+.notice{min-height:25px;color:var(--gold);font-weight:850;text-align:center;margin-top:10px}
+footer{text-align:center;color:#7f91a6;font-size:.72rem;margin-top:18px}
+.overlay{position:fixed;inset:0;z-index:10;background:#07101bd9;display:grid;place-items:center;padding:18px}
+.modal{width:min(520px,100%);background:#1a2a3e;border:1px solid #ffffff2a;border-radius:24px;padding:26px;text-align:center;box-shadow:0 25px 80px #0009}
+.modal h2{font-size:2rem}
+@media(min-width:700px){.office{min-height:370px}.desk{bottom:10%;height:18%}.worker{bottom:23%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="top"><div class="brand">ACT <span>NORMAL!</span></div><div class="pill">OFFICE SURVIVAL SIMULATOR</div></div>
+  <section class="office" aria-label="Cartoon 3D-style office scene">
+    <div class="window"><div class="cloud"></div></div><div class="shelf"></div><div class="plant">🪴</div>
+    <div class="desk"></div><div class="monitor"></div><div class="laptop">💻</div><div class="mug">☕</div>
+    <div class="worker" id="worker">🧑‍💼</div><div class="event-float hidden" id="eventFloat"></div>
+  </section>
+  <section class="hud">
+    <div class="stat"><small>Level</small><strong id="level">1 / 10</strong></div>
+    <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+    <div class="stat"><small>Time left</small><strong id="time">—</strong></div>
+  </section>
+  <div class="chaos-wrap"><div class="chaos-head"><span>CHAOS METER</span><span id="chaosLabel">CALM… FOR NOW</span></div><div class="bar"><div class="fill" id="chaosFill"></div></div></div>
+  <section class="card">
+    <div class="eyebrow" id="eyebrow">YOUR FIRST DAY</div>
+    <h2 id="title">Welcome to Absolutely Normal Office™</h2>
+    <p class="desc" id="description">Your only job: survive the workday without looking suspicious. Complete 10 increasingly ridiculous office emergencies. Keep your cool.</p>
+    <div id="challenge" class="challenge-box hidden"></div>
+    <div class="actions" id="mainActions"><button class="action" id="startBtn">Clock in →</button><button class="action secondary" id="howBtn">How to play</button></div>
+    <div class="notice" id="notice" aria-live="polite"></div>
+  </section>
+  <footer>Made for people who are definitely working. Probably.</footer>
+</main>
+<div class="overlay hidden" id="modal"><div class="modal"><div class="big-emoji" id="modalEmoji">🎉</div><div class="eyebrow" id="modalEyebrow">SHIFT COMPLETE</div><h2 id="modalTitle">You acted normal!</h2><p class="desc" id="modalText"></p><div class="actions"><button class="action" id="againBtn">Play again</button><button class="action secondary" id="shareBtn">Share result ↗</button></div><p class="mini" id="shareStatus"></p></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let level=1,score=0,chaos=0,seconds=0,tick=null,active=false,done=false,task=null,taskCount=0,clicks=0,printerHits=0,meetingChoice=null;
+const tasks=[
+ {name:"Coffee catastrophe",desc:"Your coffee is sliding off the desk. Catch it before it hits the floor!",emoji:"☕",type:"tap",button:"CATCH THE COFFEE",goal:1},
+ {name:"Boss approaching",desc:"The boss is walking by. Hold the button to look extremely busy. Release when the footsteps stop!",emoji:"👔",type:"hold",button:"LOOK BUSY",goal:3},
+ {name:"Printer meltdown",desc:"The printer has developed a paper avalanche. Tap the button 5 times to stop it!",emoji:"🖨️",type:"mash",button:"FIX PRINTER",goal:5},
+ {name:"Suspicious meeting",desc:"Your manager asks: “Are we aligned?” Choose the most professional answer.",emoji:"📊",type:"choice",choices:["Absolutely. Synergy!","I have become the spreadsheet.","Beep boop."]},
+ {name:"Office cat incident",desc:"A cat has invaded the meeting room. Quickly hide it before the manager notices!",emoji:"🐈",type:"tap",button:"HIDE THE CAT",goal:1},
+ {name:"Keyboard panic",desc:"Type the office-approved phrase before the timer runs out.",emoji:"⌨️",type:"type",phrase:"TOTALLY PRODUCTIVE"},
+ {name:"Coffee refill protocol",desc:"Click exactly 4 times to fill your mug. Not 3. Not 5. The mug is judgemental.",emoji:"☕",type:"exact",goal:4},
+ {name:"Presentation emergency",desc:"The projector is showing a potato. Press the button when the screen flashes BLUE.",emoji:"📽️",type:"reaction",button:"WAIT FOR BLUE",goal:1},
+ {name:"Spreadsheet tornado",desc:"A wild spreadsheet is escaping! Tap all 3 flying cells before they disappear.",emoji:"📈",type:"mash",button:"CATCH CELL",goal:3},
+ {name:"CEO's surprise visit",desc:"Act casual. Choose the correct response to the CEO's very important question.",emoji:"🕴️",type:"choice",choices:["I was just optimising synergy.","This is my natural typing face.","The printer started it."]}
+];
+const levelNames=["Intern energy","Getting noticed","Coffee-powered","Suspiciously capable","Printer whisperer","Middle-management mode","Chaos coordinator","Executive panic","One email from disaster","LEGENDARY EMPLOYEE"];
+function update(){
+ $("level").textContent=Math.min(level,10)+" / 10";$("score").textContent=score;$("time").textContent=active?seconds+"s":"—";
+ $("chaosFill").style.width=chaos+"%";
+ $("chaosLabel").textContent=chaos<25?"CALM… FOR NOW":chaos<50?"SLIGHTLY CONCERNING":chaos<75?"TOTAL OFFICE PANIC":"HR HAS BEEN NOTIFIED";
+}
+function floatEmoji(e){$("eventFloat").textContent=e;$("eventFloat").classList.remove("hidden");setTimeout(()=>$("eventFloat").classList.add("hidden"),1000);$("worker").classList.remove("bounce");void $("worker").offsetWidth;$("worker").classList.add("bounce")}
+function start(){
+ level=1;score=0;chaos=0;seconds=0;taskCount=0;clicks=0;active=true;done=false;
+ $("modal").classList.add("hidden");$("mainActions").classList.add("hidden");update();nextTask();
+ tick=setInterval(()=>{if(!active)return;seconds++;update()},1000);
+}
+function nextTask(){
+ if(level>10){finish(true);return}
+ task=tasks[(level-1)%tasks.length];clicks=0;printerHits=0;meetingChoice=null;
+ $("eyebrow").textContent="LEVEL "+level+" · "+levelNames[level-1].toUpperCase();
+ $("title").textContent=task.name;$("description").textContent=task.desc;
+ $("notice").textContent="";$("challenge").classList.remove("hidden");floatEmoji(task.emoji);
+ renderTask();
+}
+function renderTask(){
+ const box=$("challenge");box.innerHTML="";
+ const timer=document.createElement("div");timer.className="timer";timer.id="taskTimer";timer.textContent="⏱ "+(Math.max(7,13-Math.floor(level/2)))+"s";box.append(timer);
+ const info=document.createElement("p");info.className="mini";info.id="taskInfo";info.textContent="Stay cool. You’ve got this.";box.append(info);
+ const area=document.createElement("div");area.id="taskArea";box.append(area);
+ const btn=(label,cls="tap-target")=>{const b=document.createElement("button");b.className=cls;b.textContent=label;return b};
+ const type=task.type;
+ if(type==="tap"){let b=btn(task.button);b.onclick=()=>success();area.append(b)}
+ if(type==="hold"){let b=btn(task.button);let held=false;const down=e=>{e.preventDefault();held=true;info.textContent="LOOK BUSY! Don't let go…";b.textContent="VERY PRODUCTIVE…";};const up=()=>{if(held){held=false;success()}};b.addEventListener("pointerdown",down);b.addEventListener("pointerup",up);b.addEventListener("pointerleave",up);area.append(b)}
+ if(type==="mash"){let b=btn(task.button);const target=task.goal+Math.floor(level/4);info.textContent="0 / "+target+" taps";b.onclick=()=>{clicks++;info.textContent=clicks+" / "+target+" taps";if(clicks>=target)success();else floatEmoji("📄")};area.append(b)}
+ if(type==="choice"){task.choices.forEach((c,i)=>{let b=btn(c,"action "+(i===1?"secondary":"dark"));b.style.margin="5px";b.onclick=()=>{if(i===0|| (level>=10&&i===2))success();else fail("HR will be in touch.");};area.append(b)})}
+ if(type==="type"){let input=document.createElement("input");input.placeholder="Type the phrase…";input.autocomplete="off";let b=btn("SUBMIT","action");b.onclick=()=>{if(input.value.trim().toUpperCase()===task.phrase)success();else fail("That is not the approved phrase.");};area.append(input,b)}
+ if(type==="exact"){let b=btn("POUR COFFEE","tap-target");info.textContent="0 / "+task.goal+" pours";b.onclick=()=>{clicks++;info.textContent=clicks+" / "+task.goal+" pours";if(clicks===task.goal)success();else if(clicks>task.goal)fail("You flooded the desk.");};area.append(b)}
+ if(type==="reaction"){let b=btn("WAIT…","tap-target");b.disabled=true;let ready=false;const delay=Math.max(900,2600-level*130);setTimeout(()=>{if(!active||done)return;ready=true;b.disabled=false;b.textContent="BLUE! PRESS NOW";b.style.background="linear-gradient(145deg,#a9e4ff,#4c9fe8)";info.textContent="NOW!";},delay);b.onclick=()=>{if(ready)success();};area.append(b)}
+ let remaining=Math.max(7,13-Math.floor(level/2));let left=remaining;
+ const timerId=setInterval(()=>{if(!active||done){clearInterval(timerId);return}left--;$("taskTimer").textContent="⏱ "+left+"s";if(left<=0){clearInterval(timerId);fail("Time's up! The office noticed.");}},1000);
+}
+function success(){
+ if(!active||done)return;done=true;taskCount++;const points=100+Math.max(0,50-level*4);score+=points;chaos=Math.max(0,chaos-5);update();
+ $("notice").textContent="✓ Smooth move. +"+points+" points. Nobody suspects a thing.";
+ floatEmoji(["✨","😎","👏","🧠"][Math.floor(Math.random()*4)]);
+ setTimeout(()=>{if(!active)return;done=false;level++;chaos=Math.min(100,chaos+Math.max(4,level*1.5));update();if(chaos>=100){finish(false);return}nextTask()},1000);
+}
+function fail(msg){
+ if(!active||done)return;done=true;chaos=Math.min(100,chaos+13+level*2);$("notice").textContent="✕ "+msg+" Chaos +"+(13+level*2)+"!";
+ floatEmoji("🚨");update();
+ setTimeout(()=>{if(!active)return;done=false;if(chaos>=100){finish(false);return}nextTask()},1200);
+}
+function finish(won){
+ active=false;clearInterval(tick);update();
+ $("modal").classList.remove("hidden");
+ $("modalEmoji").textContent=won?"🏆":"🫠";
+ $("modalEyebrow").textContent=won?"SHIFT COMPLETE":"YOU'VE BEEN ESCALATED";
+ $("modalTitle").textContent=won?"You acted normal!":"Office chaos won.";
+ $("modalText").textContent=won?
+ "You survived all 10 levels in "+seconds+" seconds with "+score+" points. HR has absolutely no idea.": 
+ "You reached level "+level+" with "+score+" points. The office has officially become a circus. Try again and keep your cool!";
+ $("shareStatus").textContent="";
+}
+$("startBtn").onclick=start;
+$("howBtn").onclick=()=>{ $("title").textContent="How to survive";$("description").textContent="Each level gives you a tiny office emergency. Follow the instructions, tap or type before time runs out, and keep the chaos meter below 100%. The challenges get harder as you progress. No actual spreadsheets were harmed."; $("notice").textContent="Pro tip: read carefully. The office is counting on you.";};
+$("againBtn").onclick=start;
+$("shareBtn").onclick=async()=>{
+ const won=level>10;const text="I "+(won?"survived":"made it to level "+level+" in")+" ACT NORMAL! 🏢 Score: "+score+" | Time: "+seconds+"s. Can you keep your cool? #ActNormalGame";
+ try{if(navigator.share)await navigator.share({title:"ACT NORMAL!",text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);$("shareStatus").textContent="Result copied! Paste it into your Instagram Story or DM."}else{$("shareStatus").textContent=text}}catch(e){$("shareStatus").textContent="Share cancelled."}
+};
+update();
+})();
+</script>
+</body>
+</html>
